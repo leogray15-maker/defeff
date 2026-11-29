@@ -1,0 +1,14 @@
+# Deployment checklist
+- [ ] Configure Firebase web app values in `firebase-config.js`.
+- [ ] Enable Firebase Authentication > Email/Password.
+- [ ] Create Firestore database and deploy `firestore.rules`.
+- [ ] Create `admins/{YOUR_FIREBASE_UID}` document in Firestore.
+- [ ] Create Stripe recurring £128 GBP price and webhook endpoint.
+- [ ] Set all Vercel environment variables from `.env.example`.
+- [ ] Create Cloudflare Stream API token with Stream permissions.
+- [ ] Test sign-up, email verification, login and password reset.
+- [ ] Test Stripe checkout and webhook in test mode.
+- [ ] Test OBS stream input and playback with a test broadcast.
+- [ ] Implement and verify Cloudflare webhook signature validation before using live status automation.
+- [ ] Confirm private playback is inaccessible to logged-out and non-paying accounts.
+- [ ] Configure App Check, rate limits, backups and monitoring before production.

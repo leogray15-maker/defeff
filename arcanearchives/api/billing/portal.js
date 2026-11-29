@@ -1,0 +1,2 @@
+import {db,requireUser,stripe,send,method,handler} from "../_lib/server.js";
+export default handler(async(req,res)=>{method(req,"POST");const user=await requireUser(req),snap=await db().collection("users").doc(user.uid).get(),id=snap.data()?.stripeCustomerId;if(!id)throw Object.assign(new Error("No billing account found"),{status:404});const session=await stripe().billingPortal.sessions.create({customer:id,return_url:`${process.env.APP_URL}/dashboard.html`});send(res,200,{url:session.url});});

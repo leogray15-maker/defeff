@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/check-env.mjs",
+  "outputDirectory": ".",
+  "cleanUrls": false,
+  "rewrites": [{ "source": "/app", "destination": "/dashboard.html" }]
+}

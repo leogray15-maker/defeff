@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users may read only their own profile. All writes happen server-side via the Admin SDK.
+    match /users/{uid} { allow read: if request.auth != null && request.auth.uid == uid; allow write: if false; }
+    // Streams, events and admins are served exclusively through /api (membership is checked server-side).
+    match /{document=**} { allow read, write: if false; }
+  }
+}
